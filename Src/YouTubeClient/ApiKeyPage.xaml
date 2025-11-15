@@ -51,7 +51,10 @@
                         Background="Transparent" 
                         Foreground="White" 
                         FontSize="20"
-                        Height="80" BorderThickness="5"
+                        HorizontalAlignment="Right"
+                        BorderBrush="AliceBlue"
+                        Height="80" 
+                        BorderThickness="5"
                         Grid.Column="1" Margin="220,0,0,-2" />
             </Grid>
         </Border>
@@ -60,24 +63,23 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24" VerticalAlignment="Top">
                 <TextBlock Text="API Config" 
-                           Style="{StaticResource PhoneTextTitle1Style}"
                            Foreground="#333333"
                            HorizontalAlignment="Left"
                            Margin="0,0,0,30" />
 
                 <TextBlock Text="Enter YouTube API Key" 
-                           Style="{StaticResource PhoneTextTitle2Style}"
                            Foreground="#333333"
                            Margin="0,0,0,10"/>
 
                 <TextBlock Text="You need a YouTube Data API v3 key to use this app. Get one from Google Cloud Console."
-                           Style="{StaticResource PhoneTextNormalStyle}"
                            Foreground="#666666"
                            TextWrapping="Wrap"
                            Margin="0,0,0,20"/>
 
                 <!-- API Key Input -->
-                <Border Background="#F8F8F8" BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="2" Margin="0,0,0,15">
+                <Border Background="#F8F8F8" BorderBrush="#E5E5E5" 
+                        BorderThickness="1" 
+                        Margin="0,0,0,15">
                     <TextBox x:Name="ApiKeyTextBox" 
                              Background="Transparent"
                              BorderThickness="0"
@@ -99,7 +101,10 @@
                         Margin="0,0,0,20"/>
 
                 <!-- Instructions -->
-                <Border Background="#FFF8E1" BorderBrush="#FFECB3" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,20">
+                <Border Background="#FFF8E1" BorderBrush="#FFECB3" 
+                        BorderThickness="1" 
+                        Padding="15" 
+                        Margin="0,0,0,20">
                     <StackPanel>
                         <TextBlock Text="How to get API Key:" 
                                    FontWeight="Bold"
@@ -124,7 +129,6 @@
                 </Border>
 
                 <TextBlock Text="Your API key is stored locally on your device and never shared."
-                           Style="{StaticResource PhoneTextSubtleStyle}"
                            Foreground="#999999"
                            TextWrapping="Wrap"
                            HorizontalAlignment="Center"/>

@@ -1,9 +1,4 @@
-﻿// Decompiled with JetBrains decompiler
-// Type: YouTubeClient.Settings
-// Assembly: YouTubeClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-// MVID: 9D919979-61B2-4D6D-A750-EE7CAA0C65A5
-// Assembly location: C:\Users\Admin\Desktop\RE\ytpatched_b3\YouTubeClient.dll
-
+﻿
 using System;
 using System.Diagnostics;
 using System.IO.IsolatedStorage;

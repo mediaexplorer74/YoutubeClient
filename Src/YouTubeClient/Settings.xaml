@@ -7,7 +7,6 @@
     mc:Ignorable="d"
     d:DesignWidth="480" d:DesignHeight="768"
     FontFamily="Segoe WP Light"
-    FontSize="{StaticResource PhoneFontSizeNormal}"
     Foreground="#333333">
 
     <Grid x:Name="LayoutRoot" Background="White">
@@ -200,16 +199,13 @@
                                 Margin="0,0,0,20">
                             <!-- App Info -->
                             <StackPanel HorizontalAlignment="Center" Margin="0,20,0,30">
-                                <TextBlock Margin="16" TextWrapping="Wrap" FontSize="24">
+                               <TextBlock Margin="16" TextWrapping="Wrap" FontSize="24">
                                 <Run Text="App Version: BETA 3.0" /><LineBreak/>
                                 <Run Text="Works for 256/512mb RAM" /><LineBreak/>
-                                <Run Text="YouTube Patched for Windows Phone 7" /><LineBreak/><LineBreak/>
+                                <Run Text="YouTube Patched by ME for Windows Phone (W10M)" /><LineBreak/><LineBreak/>
                                 <Run Text="Developed by:" /><LineBreak/>
                                 <Run Text="ChockingNetDude" /><LineBreak/><LineBreak/>
-                                <Run Text="Need support / Bugs? email us:" /><LineBreak/>
-                                <Run Text="droidjacks4@gmail.com" /><LineBreak/>
-                                <Run Text="Telegram@chockingnetdude" />
-                                </TextBlock>
+                               </TextBlock>
                             </StackPanel>
                         </Border>
 

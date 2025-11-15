@@ -1,9 +1,4 @@
-﻿// Decompiled with JetBrains decompiler
-// Type: YouTubeClient.MainPage
-// Assembly: YouTubeClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-// MVID: 9D919979-61B2-4D6D-A750-EE7CAA0C65A5
-// Assembly location: C:\Users\Admin\Desktop\RE\ytpatched_b3\YouTubeClient.dll
-
+﻿
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -38,7 +33,7 @@ namespace YouTubeClient
             this.LoadApiKey();
             this.CheckApiKeyStatus();
             this.LoadFavoritesFromStorage();
-            ((ItemsControl)this.TrendingList).ItemsSource = (IEnumerable)this.trendingVideos;
+            this.TrendingList.ItemsSource = (IEnumerable)this.trendingVideos;
         }
 
         private void MainPanorama_Loaded(object sender, RoutedEventArgs e)
@@ -51,9 +46,9 @@ namespace YouTubeClient
         private void CheckApiKeyStatus()
         {
             if (string.IsNullOrEmpty(this.apiKey))
-                ((UIElement)this.ApiKeyWarning).Visibility = (Visibility)0;
+                this.ApiKeyWarning.Visibility = (Visibility)0;
             else
-                ((UIElement)this.ApiKeyWarning).Visibility = (Visibility)1;
+                this.ApiKeyWarning.Visibility = (Visibility)1;
         }
 
         private void LoadApiKey()
@@ -86,8 +81,8 @@ namespace YouTubeClient
                 string text = this.SearchBox.Text;
                 if (!string.IsNullOrEmpty(text))
                 {
-                    ((UIElement)this.SearchProgress).Visibility = (Visibility)0;
-                    ((Control)this.SearchButton).IsEnabled = false;
+                    this.SearchProgress.Visibility = Visibility.Visible;
+                    this.SearchButton.IsEnabled = false;
                     this.SearchVideos(text);
                 }
                 else
@@ -97,7 +92,7 @@ namespace YouTubeClient
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            ((Control)this.SearchButton).IsEnabled = !string.IsNullOrEmpty(this.SearchBox.Text);
+            this.SearchButton.IsEnabled = !string.IsNullOrEmpty(this.SearchBox.Text);
         }
 
         private void SearchBox_KeyDown(object sender, KeyRoutedEventArgs e)
@@ -110,12 +105,13 @@ namespace YouTubeClient
         {
             try
             {
-                ((UIElement)this.TrendingProgress).Visibility = (Visibility)0;
-                this.MakeApiRequest("http://yt.legacyprojects.ru/get_top_videos.php?apikey=" + Uri.EscapeDataString(this.apiKey), new Action<string>(this.TopVideosCallback));
+                this.TrendingProgress.Visibility = (Visibility)0;
+                this.MakeApiRequest("http://yt.legacyprojects.ru/get_top_videos.php?apikey=" 
+                    + Uri.EscapeDataString(this.apiKey), new Action<string>(this.TopVideosCallback));
             }
             catch (Exception ex)
             {
-                ((UIElement)this.TrendingProgress).Visibility = (Visibility)1;
+                this.TrendingProgress.Visibility = (Visibility)1;
                 MessageBox.Show("Error loading trending videos: " + ex.Message);
             }
         }
@@ -124,7 +120,7 @@ namespace YouTubeClient
         {
             try
             {
-                ((UIElement)this.TrendingProgress).Visibility = (Visibility)1;
+                this.TrendingProgress.Visibility = (Visibility)1;
                 if (string.IsNullOrEmpty(response))
                 {
                     MessageBox.Show("Empty response from trending videos");
@@ -156,10 +152,10 @@ namespace YouTubeClient
 
         private void TrendingList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!(((Selector)this.TrendingList).SelectedItem is YouTubeVideo selectedItem))
+            if (!(this.TrendingList.SelectedItem is YouTubeVideo selectedItem))
                 return;
             this.NavigateToVideoPlayer(selectedItem);
-            ((Selector)this.TrendingList).SelectedItem = (object)null;
+            this.TrendingList.SelectedItem = (object)null;
         }
 
         private void PlayVideo_Click(object sender, RoutedEventArgs e)
@@ -173,7 +169,7 @@ namespace YouTubeClient
         {
             if (!(sender is Button button))
                 return;
-            if (((FrameworkElement)button).Tag is YouTubeVideo tag && !this.IsVideoInFavorites(tag))
+            if (button.Tag is YouTubeVideo tag && !this.IsVideoInFavorites(tag))
             {
                 this.favorites.Add(tag);
                 this.SaveFavoritesToStorage();
@@ -186,7 +182,7 @@ namespace YouTubeClient
 
         private void RemoveFromFavorites_Click(object sender, RoutedEventArgs e)
         {
-            if (!(sender is Button button) || !(((FrameworkElement)button).Tag is YouTubeVideo tag))
+            if (!(sender is Button button) || !(button.Tag is YouTubeVideo tag))
                 return;
             List<YouTubeVideo> youTubeVideoList = new List<YouTubeVideo>();
             foreach (YouTubeVideo favorite in this.favorites)
@@ -211,12 +207,12 @@ namespace YouTubeClient
 
         private void UpdateFavoritesList()
         {
-            ((ItemsControl)this.FavoritesList).ItemsSource = (IEnumerable)null;
-            ((ItemsControl)this.FavoritesList).ItemsSource = (IEnumerable)this.favorites;
+            this.FavoritesList.ItemsSource = (IEnumerable)null;
+            this.FavoritesList.ItemsSource = (IEnumerable)this.favorites;
             if (this.favorites.Count == 0)
-                ((UIElement)this.NoFavoritesText).Visibility = (Visibility)0;
+                this.NoFavoritesText.Visibility = Visibility.Visible;
             else
-                ((UIElement)this.NoFavoritesText).Visibility = (Visibility)1;
+                this.NoFavoritesText.Visibility = Visibility.Collapsed;
         }
 
         private void SaveFavoritesToStorage()
@@ -243,7 +239,8 @@ namespace YouTubeClient
                 IsolatedStorageSettings applicationSettings = IsolatedStorageSettings.ApplicationSettings;
                 if (!applicationSettings.Contains("Favorites"))
                     return;
-                this.favorites = !(applicationSettings["Favorites"] is List<YouTubeVideo> youTubeVideoList) ? new List<YouTubeVideo>() : youTubeVideoList;
+                this.favorites = !(applicationSettings["Favorites"] is List<YouTubeVideo> youTubeVideoList) 
+                    ? new List<YouTubeVideo>() : youTubeVideoList;
                 this.UpdateFavoritesList();
             }
             catch (Exception ex)
@@ -278,12 +275,14 @@ namespace YouTubeClient
         {
             try
             {
-                this.MakeApiRequest("http://yt.legacyprojects.ru/get_search_videos.php?query=" + Uri.EscapeDataString(query) + "&apikey=" + Uri.EscapeDataString(this.apiKey), new Action<string>(this.SearchResultsCallback));
+                this.MakeApiRequest("http://yt.legacyprojects.ru/get_search_videos.php?query=" 
+                    + Uri.EscapeDataString(query) + "&apikey=" + Uri.EscapeDataString(this.apiKey), 
+                    new Action<string>(this.SearchResultsCallback));
             }
             catch (Exception ex)
             {
-                ((UIElement)this.SearchProgress).Visibility = (Visibility)1;
-                ((Control)this.SearchButton).IsEnabled = true;
+                this.SearchProgress.Visibility = Visibility.Collapsed;
+                this.SearchButton.IsEnabled = true;
                 MessageBox.Show("Error starting search: " + ex.Message);
             }
         }
@@ -328,16 +327,17 @@ namespace YouTubeClient
             }
             catch (Exception ex)
             {
+                Debug.WriteLine("Error making API request: " + ex.Message);
                 MessageBox.Show("Error making API request: " + ex.Message);
-                this.ResetProgressBars();
+                //this.ResetProgressBars();
             }
         }
 
         private void ResetProgressBars()
         {
-            ((UIElement)this.SearchProgress).Visibility = (Visibility)1;
-            ((UIElement)this.TrendingProgress).Visibility = (Visibility)1;
-            ((Control)this.SearchButton).IsEnabled = true;
+            this.SearchProgress.Visibility = Visibility.Collapsed;
+            this.TrendingProgress.Visibility = Visibility.Collapsed;
+            this.SearchButton.IsEnabled = true;
         }
 
         private void SearchResultsCallback(string response)
@@ -363,8 +363,9 @@ namespace YouTubeClient
                         else
                             break;
                     }
-                  ((ItemsControl)this.SearchResults).ItemsSource = (IEnumerable)null;
-                    ((ItemsControl)this.SearchResults).ItemsSource = (IEnumerable)this.searchResults;
+                    
+                    this.SearchResults.ItemsSource = (IEnumerable)null;
+                    this.SearchResults.ItemsSource = (IEnumerable)this.searchResults;
                     if (this.searchResults.Count == 0)
                         MessageBox.Show("No videos found for your search");
                     else if (youTubeVideoList.Count <= 5)

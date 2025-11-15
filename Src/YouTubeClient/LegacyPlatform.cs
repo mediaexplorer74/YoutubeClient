@@ -66,18 +66,18 @@ namespace YouTubeClient
     {
         public static async void Show(string message)
         {
-            await UiMessage.ShowAsync(message);
+            //await UiMessage.ShowAsync(message);
         }
 
         public static async void Show(string message, string caption)
         {
-            await UiMessage.ShowAsync(message, caption);
+            //await UiMessage.ShowAsync(message, caption);
         }
 
         public static async void Show(string message, string caption, MessageBoxButton button)
         {
             // Кнопка здесь не влияет на поведение, сохраняем только текст и заголовок.
-            await UiMessage.ShowAsync(message, caption);
+            //await UiMessage.ShowAsync(message, caption);
         }
     }
 }
