@@ -1,0 +1,223 @@
+﻿<Page
+    x:Class="YouTubeClient.Settings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d"
+    d:DesignWidth="480" d:DesignHeight="768"
+    FontFamily="Segoe WP Light"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="#333333">
+
+    <Grid x:Name="LayoutRoot" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Black Top Bar -->
+        <Border Grid.Row="0" Background="Black" Height="80">
+            <Grid Background="#FF242424">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Back Button -->
+                <Button x:Name="BackButton" 
+                        Content="‹" 
+                        Click="BackButton_Click"
+                        Background="Transparent" 
+                        Foreground="White" 
+                        FontSize="28" 
+                        FontFamily="Segoe WP Light"
+                        Height="80" 
+                        Width="80"
+                        BorderThickness="0"
+                        Grid.Column="0"/>
+
+                <!-- Page Title -->
+                <TextBlock Text="YouTube (Patched)" 
+                           Foreground="White" 
+                           FontSize="24" 
+                           FontFamily="Segoe WP Light"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Grid.Column="1"/>
+
+                <!-- Empty space for balance -->
+                <Border Grid.Column="2" Width="80" Background="Transparent"/>
+            </Grid>
+        </Border>
+
+        <!-- White Content Area -->
+        <Pivot Grid.Row="1" Background="#FFE5E5E5" Foreground="#333333">
+
+            <!-- Personalization Section -->
+            <PivotItem Header="settings" >
+                <ScrollViewer>
+                    <StackPanel Margin="12">
+
+                        <!-- Theme Settings -->
+                        <TextBlock Text="Theme" 
+                                   FontSize="28"
+                                   FontFamily="Segoe WP Light"
+                                   Foreground="#333333"
+                                   Margin="0,20,0,10"/>
+
+                        <RadioButton x:Name="LightThemeRadio" 
+                                     Content="Default (YouTube Replica)" 
+                                     GroupName="Theme"
+                                     FontFamily="Segoe WP Light"
+                                     Foreground="#333333"
+                                     FontSize="20"
+                                     Margin="0,0,0,10"/>
+
+                        <RadioButton x:Name="DarkThemeRadio" 
+                                     Content="Dark Theme (Coming Soon!)" 
+                                     GroupName="Theme"
+                                     FontFamily="Segoe WP Light"
+                                     Foreground="#333333"
+                                     FontSize="20"
+                                     Margin="0,0,0,20"/>
+
+                        <!-- Video Preferences -->
+                        <TextBlock Text="Video Preferences" 
+                                   FontSize="28"
+                                   FontFamily="Segoe WP Light"
+                                   Foreground="#333333"
+                                   Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="AutoPlayCheckBox" 
+                                  Content="Auto-play next video"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="HDQualityCheckBox" 
+                                  Content="Prefer HD quality when available"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="BackgroundPlaybackCheckBox" 
+                                  Content="Allow background audio playback"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,20"/>
+
+                        <!-- Default Quality -->
+                        <TextBlock Text="Default Video Quality" 
+                                   FontSize="24"
+                                   FontFamily="Segoe WP Light"
+                                   Foreground="#666666"
+                                   Margin="0,0,0,10"/>
+
+                        <ComboBox x:Name="VideoQualityComboBox" 
+                                  Background="#F8F8F8"
+                                  Foreground="#333333"
+                                  BorderBrush="#E5E5E5"
+                                  FontFamily="Segoe WP Light"
+                                  FontSize="20"
+                                  Margin="0,0,0,20">
+                            <ComboBoxItem Content="Auto" FontFamily="Segoe WP Light"/>
+                            <ComboBoxItem Content="144p" FontFamily="Segoe WP Light"/>
+                            <ComboBoxItem Content="360p" FontFamily="Segoe WP Light"/>
+                            <ComboBoxItem Content="480p" FontFamily="Segoe WP Light"/>
+                            <ComboBoxItem Content="720p (Untested)" FontFamily="Segoe WP Light"/>
+                        </ComboBox>
+
+                        <!-- App Behavior -->
+                        <TextBlock Text="App Behavior" 
+                                   FontSize="28"
+                                   FontFamily="Segoe WP Light"
+                                   Foreground="#333333"
+                                   Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="StartOnHomeCheckBox" 
+                                  Content="Start on Home tab"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="SaveSearchHistoryCheckBox" 
+                                  Content="Save search history"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,10"/>
+
+                        <CheckBox x:Name="NotificationsCheckBox" 
+                                  Content="Enable notifications"
+                                  FontFamily="Segoe WP Light"
+                                  Foreground="#333333"
+                                  FontSize="20"
+                                  Margin="0,0,0,20"/>
+
+                        <!-- Save Settings Button -->
+                        <Button x:Name="editapikeys" 
+                                Content="Edit Api Credentials" 
+                                Click="editapikeys_Click"
+                                Background="#FF0000"
+                                Foreground="White"
+                                Height="70"
+                                FontSize="20"
+                                FontFamily="Segoe WP Light"
+                                BorderThickness="0"
+                                Margin="0,20,0,10"/>
+
+                        <Button x:Name="SavePersonalizationButton" 
+                                Content="Save Preferences" 
+                                Click="SavePersonalizationButton_Click"
+                                Background="#FF0000"
+                                Foreground="White"
+                                Height="70"
+                                FontSize="20"
+                                FontFamily="Segoe WP Light"
+                                BorderThickness="0"
+                                Margin="0,20,0,10"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+
+            <!-- About Section -->
+            <PivotItem Header="about">
+                <ScrollViewer>
+                    <StackPanel Margin="12">
+
+                        <Border Background="#F8F8F8" 
+                                BorderBrush="#E5E5E5" 
+                                BorderThickness="1" 
+                                CornerRadius="4" 
+                                Padding="15"
+                                Margin="0,0,0,20">
+                            <!-- App Info -->
+                            <StackPanel HorizontalAlignment="Center" Margin="0,20,0,30">
+                                <TextBlock Margin="16" TextWrapping="Wrap" FontSize="24">
+                                <Run Text="App Version: BETA 3.0" /><LineBreak/>
+                                <Run Text="Works for 256/512mb RAM" /><LineBreak/>
+                                <Run Text="YouTube Patched for Windows Phone 7" /><LineBreak/><LineBreak/>
+                                <Run Text="Developed by:" /><LineBreak/>
+                                <Run Text="ChockingNetDude" /><LineBreak/><LineBreak/>
+                                <Run Text="Need support / Bugs? email us:" /><LineBreak/>
+                                <Run Text="droidjacks4@gmail.com" /><LineBreak/>
+                                <Run Text="Telegram@chockingnetdude" />
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </PivotItem>
+
+        </Pivot>
+    </Grid>
+
+</Page>

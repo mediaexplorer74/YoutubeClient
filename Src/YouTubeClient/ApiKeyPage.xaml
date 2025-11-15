@@ -1,0 +1,134 @@
+﻿<Page
+    x:Class="YouTubeClient.ApiKeyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d"
+    d:DesignHeight="768" d:DesignWidth="480">
+
+    <Grid x:Name="LayoutRoot" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Navigation Bar -->
+        <Border Grid.Row="0" Background="#FF0000" Height="80">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Back Button -->
+                <Button x:Name="BackButton" 
+                        Content="‹" 
+                        Click="BackButton_Click"
+                        Background="Transparent" 
+                        Foreground="White" 
+                        FontSize="28" 
+                        FontWeight="Bold"
+                        Height="80" 
+                        Width="80"
+                        BorderThickness="0"
+                        Grid.Column="0"/>
+
+                <!-- Page Title -->
+                <TextBlock Text="API Settings" 
+                           Foreground="White" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Grid.Column="1" Height="36" Margin="0,23,170,19" Width="228" />
+
+                <!-- Settings Button -->
+                <Button x:Name="SettingsButton" 
+                        Content="App Settings" 
+                        Click="SettingsButton_Click"
+                        Background="Transparent" 
+                        Foreground="White" 
+                        FontSize="20"
+                        Height="80" BorderThickness="5"
+                        Grid.Column="1" Margin="220,0,0,-2" />
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" VerticalAlignment="Top">
+                <TextBlock Text="API Config" 
+                           Style="{StaticResource PhoneTextTitle1Style}"
+                           Foreground="#333333"
+                           HorizontalAlignment="Left"
+                           Margin="0,0,0,30" />
+
+                <TextBlock Text="Enter YouTube API Key" 
+                           Style="{StaticResource PhoneTextTitle2Style}"
+                           Foreground="#333333"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="You need a YouTube Data API v3 key to use this app. Get one from Google Cloud Console."
+                           Style="{StaticResource PhoneTextNormalStyle}"
+                           Foreground="#666666"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,20"/>
+
+                <!-- API Key Input -->
+                <Border Background="#F8F8F8" BorderBrush="#E5E5E5" BorderThickness="1" CornerRadius="2" Margin="0,0,0,15">
+                    <TextBox x:Name="ApiKeyTextBox" 
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Height="87" 
+                             Text=""
+                             FontSize="20"
+                             Padding="12"
+                             Foreground="#333333"/>
+                </Border>
+
+                <Button x:Name="SaveApiKeyButton" 
+                        Content="Save API Key" 
+                        Click="SaveApiKeyButton_Click"
+                        Height="70"
+                        FontSize="20"
+                        Background="#FF0000"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Margin="0,0,0,20"/>
+
+                <!-- Instructions -->
+                <Border Background="#FFF8E1" BorderBrush="#FFECB3" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="How to get API Key:" 
+                                   FontWeight="Bold"
+                                   Foreground="#333333"
+                                   Margin="0,0,0,10"/>
+                        <TextBlock Text="1. Go to Google Cloud Console" 
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="2. Create a new project or select existing one" 
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="3. Enable YouTube Data API v3" 
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="4. Create credentials (API Key)" 
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                        <TextBlock Text="5. Copy and paste the key above" 
+                                   Foreground="#666666"
+                                   Margin="0,0,0,5"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Your API key is stored locally on your device and never shared."
+                           Style="{StaticResource PhoneTextSubtleStyle}"
+                           Foreground="#999999"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
